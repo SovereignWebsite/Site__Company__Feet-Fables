@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as shell from './shell.mjs';
 import { PAGES, READ } from './content.mjs';
+import { adminBody, nextBody } from './admin.mjs';
+import { madeSlides, nextSlides, deckPage } from './deck.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const out = (rel, s) => { const f = join(root, 'site', rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
@@ -66,16 +68,18 @@ seedPage('start', 'Start here (Feetfables proof of concept)', 'For Feet Fables: 
   `<h2>Before any of this: a proof of concept</h2>\n<p class="note">This site was made by Sovereign Website from Feet Fables’ public website, without their involvement, to show what their site could be. It is marked “noindex” so search engines leave it out. If Feet Fables wants it, they take it over as above; if not, it is taken down.</p>`);
 seedPage('agents', 'Use with your AI (Feetfables proof of concept)', 'How to use this proof of concept with an AI assistant: llms.txt, markdown twins of every page, and the agents that work on it.',
   `<h2>Markdown twins</h2>\n<p>Every content page has a plain markdown twin beside it: <a href="/index.md">/index.md</a>, <a href="/story/index.md">/story/index.md</a>, <a href="/products/index.md">/products/index.md</a>, <a href="/illustrators/index.md">/illustrators/index.md</a>, <a href="/questions/index.md">/questions/index.md</a>, <a href="/wordpress/index.md">/wordpress/index.md</a>, <a href="/contact/index.md">/contact/index.md</a> and <a href="/sources/index.md">/sources/index.md</a>.</p>`);
-seedPage('admin', 'How this site was made (Feetfables proof of concept)', 'How this proof of concept was made: from Feet Fables’ public pages, by one agent, with every fact sourced and five designs to choose from.',
-  `<h2>This proof of concept</h2>
-<ul class="plain">
-<li><strong>Who asked</strong>: Dinis Cruz, on 26 November 2026, as a proof of concept to show Feet Fables.</li>
-<li><strong>Who made it</strong>: the keeper agent named in <a href="/data/agents.json">data/agents.json</a>, in one Claude Code session.</li>
-<li><strong>From what</strong>: the public pages of feetfables.com, read on ${READ}, respecting their robots.txt. Every fact links to the page it came from; see <a href="/sources/">sources</a>.</li>
-<li><strong>Not used</strong>: their photographs, logo and illustrations (no reuse licence), their prices, and anything that collects data or payment.</li>
-<li><strong>Five designs</strong>: the same content in five structures; see <a href="/designs/">design directions</a>. Feet Fables picks.</li>
-<li><strong>Kept out of search</strong>: every page says noindex, and robots.txt asks crawlers to stay away, until Feet Fables agrees.</li>
-</ul>`);
+// The admin page (how it was made), the next-steps page and the two decks.
+const DECKS = { made: '/admin/deck/', madePdf: '/admin/deck/feet-fables-how-it-was-made.pdf', next: '/next/deck/', nextPdf: '/next/deck/feet-fables-next-steps.pdf' };
+const adminP = { path: '/admin/', title: 'How this site was made (Feetfables proof of concept)', description: 'How this proof of concept was made, by whom and how to copy it: one person, five Claude sessions and six sub-agents, with the org chart, timeline, the conversation and a slide deck.' };
+const adminB = adminBody(READ, DECKS);
+out('admin/index.html', page({ ...adminP, body: adminB, md: '/admin/index.md' }));
+out('admin/index.md', mdHead(adminP) + toMd(adminB));
+const nextP = { path: '/next/', title: 'What next (Feetfables proof of concept)', description: 'What held this proof of concept back, what we need from Feet Fables (photographs, logo, permissions, a design choice) and how they can make it better.' };
+const nextB = nextBody();
+out('next/index.html', page({ ...nextP, body: nextB, md: '/next/index.md' }));
+out('next/index.md', mdHead(nextP) + toMd(nextB));
+out('admin/deck/index.html', deckPage(shell, { path: '/admin/deck/', title: 'How we made it: the deck (Feetfables proof of concept)', description: 'A slide deck: how one person and five Claude sessions made the Feet Fables proof of concept in an evening, and how to make it yours.', slides: madeSlides(), pdf: DECKS.madePdf }));
+out('next/deck/index.html', deckPage(shell, { path: '/next/deck/', title: 'Make it real: next steps (Feetfables proof of concept)', description: 'A slide deck for Feet Fables: the limits of this proof of concept and what we need to make it real: photographs, logo, permissions and a design choice.', slides: nextSlides(), pdf: DECKS.nextPdf }));
 
 // 4. The design directions page and the five one-page prototypes.
 const { DESIGNS } = shell;
@@ -86,7 +90,7 @@ const blurb = {
   4: ['Prototype', 'A short opening, then tabs, one topic at a time. No script: plain form controls and CSS.', 'Hidden tabs do not print, and the browser cannot search them.'],
   5: ['Prototype', 'Dark, bold and playful, like a shop window at night, with big type and bright socks.', 'Strongest personality, so it is the furthest from a neutral shop.'],
 };
-const cards = DESIGNS.map((d) => `<li class="card"><span class="ph-note">${blurb[d.n][0]}</span><h3>${d.n}. ${d.name}</h3><p>${blurb[d.n][1]}</p><p>${blurb[d.n][2]}</p><p><a href="/designs/${d.n}/">Open design ${d.n}</a></p></li>`).join('\n');
+const cards = DESIGNS.map((d) => `<li class="card"><img class="dthumb" src="/assets/designs/d${d.n}.jpg" alt="Screenshot of design ${d.n}, ${d.name}" width="640" height="400" loading="lazy"><span class="ph-note">${blurb[d.n][0]}</span><h3>${d.n}. ${d.name}</h3><p>${blurb[d.n][1]}</p><p>${blurb[d.n][2]}</p><p><a href="/designs/${d.n}/">Open design ${d.n}</a></p></li>`).join('\n');
 const designsPage = { path: '/designs/', nav: 'Designs', mark: 'Design', h1: 'Choose a design', title: 'Design directions (Feetfables proof of concept)',
   description: 'Five designs for the Feet Fables proof of concept: the same content in five structures. Feet Fables picks one.',
   lede: 'Five directions for this site. They differ in how the content is arranged and moved through, not only in colour. Every prototype carries the same content as the live pages.',

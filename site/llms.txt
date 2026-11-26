@@ -15,6 +15,9 @@ This file is for AI agents and the people using them. The site is https://feet-f
   - Questions: https://feet-fables.company.sovereignweb.site/questions/index.md
   - WordPress (what feetfables.com runs on, and three ways forward): https://feet-fables.company.sovereignweb.site/wordpress/index.md
   - Contact: https://feet-fables.company.sovereignweb.site/contact/index.md
+  - How this site was made (org chart, timeline, the conversation, how to copy it): https://feet-fables.company.sovereignweb.site/admin/index.md
+  - What next (what we need from Feet Fables): https://feet-fables.company.sovereignweb.site/next/index.md
+  - Two slide decks, with PDFs: https://feet-fables.company.sovereignweb.site/admin/deck/ and https://feet-fables.company.sovereignweb.site/next/deck/
   - Sources (every feetfables.com page cited, with the date read): https://feet-fables.company.sovereignweb.site/sources/index.md
 - Answer from what the site says, with a link for each point. When the site does not say something, say so plainly; never fill the gap with a guess.
 - Do not change anything.

@@ -40,3 +40,19 @@
 /* Tables fit a phone: long words (host names) wrap inside their cell rather than push the table sideways. */
 .table-wrap td,.table-wrap th,pre{overflow-wrap:anywhere}
 pre{white-space:pre-wrap}
+
+/* Admin and WordPress pages: stats, bars, figures (c.feet-fables). */
+.stats .big{font-family:var(--display,Georgia,serif);font-size:clamp(2.2rem,6vw,3.2rem);font-weight:800;line-height:1;color:var(--fg,#1f1a17);margin:0 0 .3rem}
+.bars{margin:1rem 0;max-width:40rem}
+.bar{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.6rem;align-items:center;margin:.3rem 0;font-size:.9rem}
+.bar b{display:block;background:#a8431f;color:#fff;border-radius:4px;padding:.1rem .45rem;min-width:2rem;font-weight:700}
+.bar.alt b{background:#1d5a6b}
+.dg{margin:1rem 0 1.5rem}
+.dg-wrap{overflow-x:auto;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--panel,#fff);padding:.5rem}
+.dg-wrap svg{display:block;width:100%;min-width:680px;height:auto}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line,#ddd);border-radius:12px}
+.shot{margin:1rem 0}
+.talk{padding-left:1.2rem}.talk li{max-width:44rem}.talk .tale{margin:.3rem 0 1rem}
+.tale{border-left:4px solid var(--accent,#a8431f);margin:1rem 0;padding:.2rem 0 .2rem 1rem;font-style:italic}
+.picker li img,.dthumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line,#ddd);border-radius:6px;margin-bottom:.35rem;background:#eee}
+.grid.stats{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}

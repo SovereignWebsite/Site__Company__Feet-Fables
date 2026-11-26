@@ -9,27 +9,27 @@ feetfables.com is a WordPress site with a WooCommerce shop. A Sovereign Website 
 
 ## What feetfables.com runs on
 
-Read from the public page source and response headers of their home page:
+Read from the public page source and response headers of their home page. We name the parts, not their version numbers: versions are for their team, not for a public page.
 
 -
 ### WordPress
 
-The content management system: their page source names WordPress 7.0.9.
+The content management system.
 
 -
 ### WooCommerce
 
-The shop, cart and checkout: WooCommerce 11.0.0.
+The shop, cart and checkout.
 
 -
 ### Elementor
 
-The page builder (4.2.2), with the Essential Addons and Happy Addons extensions, on the “minimal-blocks” theme.
+The page builder, with two add-on packs, on a ready-made theme.
 
 -
 ### WPML
 
-The Portuguese and English versions (WPML 4.5.14).
+The Portuguese and English versions.
 
 -
 ### Google tools
@@ -39,7 +39,7 @@ Site Kit by Google and a Google Tag Manager plugin.
 -
 ### Hosting
 
-A LiteSpeed server running PHP 8.3, with the LiteSpeed Cache plugin. Also WPForms Lite for the contact form and a side cart plugin.
+A LiteSpeed server running PHP, with a cache plugin, a forms plugin for the contact form and a side cart plugin.
 
 _(Source: the page source and headers of [feetfables.com/en/](https://feetfables.com/en/), read 26 Nov 2026.)_
 
@@ -55,6 +55,80 @@ Data transferredabout 9.9 MB (images 5.8 MB, fonts 3.4 MB)about 8 KB
 Other sites contacted4: cdn.thememattic.com, www.googletagmanager.com, www.google-analytics.com, pagead2.googlesyndication.comnone
 
 Not like for like: their page carries real product photographs and this one carries none yet. With photographs added, this site would weigh more. What would not change: no scripts from other sites, no server code, no database and no plugins to patch.
+
+## What their WordPress already knows
+
+A WordPress shop publishes its catalogue as data, through public interfaces any browser can read. We read only those, politely, with no logins and no personal data (41 requests, 26 Nov 2026, 23:25 to 23:28 UTC). Some of what we found is not visible anywhere on their website:
+
+-
+40
+
+products in the shop: 28 Feet Casual (woman 11, kids 10, man 7) and 12 socks with stories
+
+-
+553
+
+size and colour combinations across those 40 products; one product alone has 51
+
+-
+29
+
+colours and 22 sizes. Black is offered on 26 products, navy on 22, dark grey on 16
+
+-
+0
+
+reviews or ratings on any product, though the shop could show them
+
+Feet Casual, woman11
+
+Feet Casual, kids10
+
+Feet Casual, man7
+
+Stories: Paulo Galindro6
+
+Stories: Catarina Gomes2
+
+Stories: Ana Luísa Oliveira2
+
+Stories: Catarina Sobral2
+
+_(Source: [the WooCommerce Store API of feetfables.com](https://feetfables.com/wp-json/wc/store/v1/products?per_page=100) (and its attributes and categories), read 26 Nov 2026.)_
+
+### Quick wins the data points to
+
+-
+### Describe the images
+
+116 of the 117 product images have no alternative text, so screen readers and image search get nothing. A sentence each fixes it.
+_(Source: the Store API product images, read 26 Nov 2026.)_
+
+-
+### Write the search snippets
+
+None of the 36 pages (19 Portuguese, 17 English) and 1 of the 40 products has a meta description, so search engines pick their own text.
+_(Source: the SEO data in [wp/v2/pages](https://feetfables.com/wp-json/wp/v2/pages) and wp/v2/product, read 26 Nov 2026.)_
+
+-
+### Finish the English
+
+14 English product pages give the composition in other languages, and the English pages were last edited in May 2022 while some Portuguese ones were edited in 2025 and 2026.
+_(Source: the [English Store API](https://feetfables.com/en/wp-json/wc/store/v1/products?per_page=100) and the modified dates in wp/v2, read 26 Nov 2026.)_
+
+-
+### Tell the stories in the data
+
+Product descriptions are one composition line (65 characters in the middle), so the stories behind the story socks live only on the illustrator pages. Moving them into the products helps search and sharing.
+_(Source: the Store API descriptions, read 26 Nov 2026.)_
+
+We also noted a handful of small catalogue slips (spellings, two products sharing one English name, an empty category). We have not listed them here: Feet Fables can have the list. A Sovereign Website could rebuild pages like these from their WordPress every day, and show their team where it could improve.
+
+## We have done this before
+
+- [wordpress.tool.sovereignweb.site](https://wordpress.tool.sovereignweb.site/): what any WordPress site can give you, as data you can use.
+
+- [wordpress-section.demo.sovereignweb.site](https://wordpress-section.demo.sovereignweb.site/): a demo for web agencies, a static section built from a WordPress site’s public data, so the agency keeps its WordPress.
 
 ## Three ways forward
 

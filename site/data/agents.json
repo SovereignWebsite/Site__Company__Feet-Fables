@@ -8,6 +8,11 @@
    "name": "c.feet-fables@SovereignWebsite.dinis",
    "role": "keeper: builds and looks after this proof of concept",
    "session": "https://claude.ai/code/session_01Kw9UwD4bYAVn4psobs55t5"
+  },
+  {
+   "name": "design.c@SovereignWebsite.dinis",
+   "role": "design agent: design round 2 (type, mark, drawings, picker) and the design rationale; its branch merged by the keeper",
+   "session": "https://claude.ai/code/session_01Kw9UwFAkBTBoUvV1eCnMsY"
   }
  ]
 }

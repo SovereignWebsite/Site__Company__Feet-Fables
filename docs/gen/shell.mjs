@@ -33,7 +33,7 @@ export function picker(current) {
   const items = DESIGNS.map((d) => {
     const cur = current === d.n ? ' aria-current="page"' : '';
     const tag = d.n === 1 ? 'Live now' : 'Preview';
-    return `<li><a href="/designs/${d.n}/"${cur}><svg viewBox="0 0 120 76" width="120" height="76" aria-hidden="true" focusable="false">${THUMBS[d.n]}</svg><span class="pn"><strong>${d.n} ${d.name}</strong> <span class="pt">${tag}</span></span><span class="pd">${d.desc}</span></a></li>`;
+    return `<li><a href="/designs/${d.n}/"${cur}><img src="/assets/designs/d${d.n}.jpg" alt="" width="640" height="400" loading="lazy"><span class="pn"><strong>${d.n} ${d.name}</strong> <span class="pt">${tag}</span></span><span class="pd">${d.desc}</span></a></li>`;
   }).join('');
   const now = DESIGNS.find((d) => d.n === current);
   return `<nav class="picker" aria-label="Choose a design"><details><summary><span class="pk-l">Choose a design</span>${now ? ` <span class="pk-now">${now.n} ${now.name}</span>` : ''}</summary><div class="pk-panel"><p class="ph">Feet Fables has not picked one; every page uses design 1 until then. <a href="/designs/">About the five</a></p><ul>${items}</ul></div></details></nav>`;
@@ -114,6 +114,7 @@ export function footer() {
   return `<footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/sources/">Sources</a>
+  <a href="/next/">What next</a>
   <a href="/designs/">Design directions</a>
   <a href="/start/">Start here</a>
   <a href="/agents/">Use with your AI</a>

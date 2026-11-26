@@ -163,14 +163,14 @@ const wordpress = {
   mark: 'WordPress', h1: 'Keep what works in WordPress, own the rest',
   lede: 'feetfables.com is a WordPress site with a WooCommerce shop. A Sovereign Website does not have to replace that on day one. Here is what their site runs on today, measured, and three ways to go from there.',
   body: `<h2>What feetfables.com runs on</h2>
-<p>Read from the public page source and response headers of their home page:</p>
+<p>Read from the public page source and response headers of their home page. We name the parts, not their version numbers: versions are for their team, not for a public page.</p>
 <ul class="grid">
-<li class="card"><h3>WordPress</h3><p>The content management system: their page source names WordPress 7.0.9.</p></li>
-<li class="card"><h3>WooCommerce</h3><p>The shop, cart and checkout: WooCommerce 11.0.0.</p></li>
-<li class="card"><h3>Elementor</h3><p>The page builder (4.2.2), with the Essential Addons and Happy Addons extensions, on the “minimal-blocks” theme.</p></li>
-<li class="card"><h3>WPML</h3><p>The Portuguese and English versions (WPML 4.5.14).</p></li>
+<li class="card"><h3>WordPress</h3><p>The content management system.</p></li>
+<li class="card"><h3>WooCommerce</h3><p>The shop, cart and checkout.</p></li>
+<li class="card"><h3>Elementor</h3><p>The page builder, with two add-on packs, on a ready-made theme.</p></li>
+<li class="card"><h3>WPML</h3><p>The Portuguese and English versions.</p></li>
 <li class="card"><h3>Google tools</h3><p>Site Kit by Google and a Google Tag Manager plugin.</p></li>
-<li class="card"><h3>Hosting</h3><p>A LiteSpeed server running PHP 8.3, with the LiteSpeed Cache plugin. Also WPForms Lite for the contact form and a side cart plugin.</p></li>
+<li class="card"><h3>Hosting</h3><p>A LiteSpeed server running PHP, with a cache plugin, a forms plugin for the contact form and a side cart plugin.</p></li>
 </ul>
 ${SRC_SRC}
 <p>That is a capable, common setup: a shop, two languages, and pages anyone on the team can edit. It also means a PHP server, a database and around ten plugins to keep updated, and every visit is built by that server or its cache.</p>
@@ -183,6 +183,37 @@ ${SRC_SRC}
 <tr><th scope="row">Other sites contacted</th><td>4: cdn.thememattic.com, www.googletagmanager.com, www.google-analytics.com, pagead2.googlesyndication.com</td><td>none</td></tr>
 </tbody></table></div>
 <p class="note">Not like for like: their page carries real product photographs and this one carries none yet. With photographs added, this site would weigh more. What would not change: no scripts from other sites, no server code, no database and no plugins to patch.</p>
+<h2>What their WordPress already knows</h2>
+<p>A WordPress shop publishes its catalogue as data, through public interfaces any browser can read. We read only those, politely, with no logins and no personal data (41 requests, ${READ}, 23:25 to 23:28 UTC). Some of what we found is not visible anywhere on their website:</p>
+<ul class="grid stats">
+<li class="card"><p class="big">40</p><p>products in the shop: 28 Feet Casual (woman 11, kids 10, man 7) and 12 socks with stories</p></li>
+<li class="card"><p class="big">553</p><p>size and colour combinations across those 40 products; one product alone has 51</p></li>
+<li class="card"><p class="big">29</p><p>colours and 22 sizes. Black is offered on 26 products, navy on 22, dark grey on 16</p></li>
+<li class="card"><p class="big">0</p><p>reviews or ratings on any product, though the shop could show them</p></li>
+</ul>
+<div class="bars" role="img" aria-label="Products by line: Feet Casual woman 11, kids 10, man 7; socks with stories by illustrator: Paulo Galindro 6, Catarina Gomes 2, Ana Luísa Oliveira 2, Catarina Sobral 2.">
+<p class="bar"><span>Feet Casual, woman</span><b style="width:55%">11</b></p>
+<p class="bar"><span>Feet Casual, kids</span><b style="width:50%">10</b></p>
+<p class="bar"><span>Feet Casual, man</span><b style="width:35%">7</b></p>
+<p class="bar alt"><span>Stories: Paulo Galindro</span><b style="width:30%">6</b></p>
+<p class="bar alt"><span>Stories: Catarina Gomes</span><b style="width:10%">2</b></p>
+<p class="bar alt"><span>Stories: Ana Luísa Oliveira</span><b style="width:10%">2</b></p>
+<p class="bar alt"><span>Stories: Catarina Sobral</span><b style="width:10%">2</b></p>
+</div>
+<span class="src">Source: <a href="${FF}/wp-json/wc/store/v1/products?per_page=100">the WooCommerce Store API of feetfables.com</a> (and its attributes and categories), read ${READ}.</span>
+<h3>Quick wins the data points to</h3>
+<ul class="grid">
+<li class="card"><h3>Describe the images</h3><p>116 of the 117 product images have no alternative text, so screen readers and image search get nothing. A sentence each fixes it.</p><span class="src">Source: the Store API product images, read ${READ}.</span></li>
+<li class="card"><h3>Write the search snippets</h3><p>None of the 36 pages (19 Portuguese, 17 English) and 1 of the 40 products has a meta description, so search engines pick their own text.</p><span class="src">Source: the SEO data in <a href="${FF}/wp-json/wp/v2/pages">wp/v2/pages</a> and wp/v2/product, read ${READ}.</span></li>
+<li class="card"><h3>Finish the English</h3><p>14 English product pages give the composition in other languages, and the English pages were last edited in May 2022 while some Portuguese ones were edited in 2025 and 2026.</p><span class="src">Source: the <a href="${FF}/en/wp-json/wc/store/v1/products?per_page=100">English Store API</a> and the modified dates in wp/v2, read ${READ}.</span></li>
+<li class="card"><h3>Tell the stories in the data</h3><p>Product descriptions are one composition line (65 characters in the middle), so the stories behind the story socks live only on the illustrator pages. Moving them into the products helps search and sharing.</p><span class="src">Source: the Store API descriptions, read ${READ}.</span></li>
+</ul>
+<p class="note">We also noted a handful of small catalogue slips (spellings, two products sharing one English name, an empty category). We have not listed them here: Feet Fables can have the list. A Sovereign Website could rebuild pages like these from their WordPress every day, and show their team where it could improve.</p>
+<h2>We have done this before</h2>
+<ul class="plain">
+<li><a href="https://wordpress.tool.sovereignweb.site/">wordpress.tool.sovereignweb.site</a>: what any WordPress site can give you, as data you can use.</li>
+<li><a href="https://wordpress-section.demo.sovereignweb.site/">wordpress-section.demo.sovereignweb.site</a>: a demo for web agencies, a static section built from a WordPress site’s public data, so the agency keeps its WordPress.</li>
+</ul>
 <h2>Three ways forward</h2>
 <ul class="grid">
 <li class="card"><h3>1. Keep WordPress, publish from it</h3><p>The team keeps editing in WordPress, and WooCommerce keeps the shop. The public pages are published from WordPress as static files into a repository Feet Fables owns. WordPress already offers its content through its public API: their pages are listed at <a href="${FF}/en/wp-json/wp/v2/pages">feetfables.com/en/wp-json/wp/v2/pages</a>.</p><p><strong>Keeps</strong>: the editing the team knows, and the shop. <strong>Adds</strong>: fast, owned, versioned pages.</p></li>
