@@ -9,7 +9,7 @@ Every fact about Feet Fables on this site comes from their public website, read 
 
 Pages of feetfables.com cited on this sitePage readCited onRead
 [feetfables.com/](https://feetfables.com/)[Home](https://feet-fables.company.sovereignweb.site/), [Questions](https://feet-fables.company.sovereignweb.site/questions/)26 Nov 2026
-[feetfables.com/en/](https://feetfables.com/en/)[Home](https://feet-fables.company.sovereignweb.site/), [Contact](https://feet-fables.company.sovereignweb.site/contact/)26 Nov 2026
+[feetfables.com/en/](https://feetfables.com/en/)[Home](https://feet-fables.company.sovereignweb.site/), [WordPress](https://feet-fables.company.sovereignweb.site/wordpress/), [Contact](https://feet-fables.company.sovereignweb.site/contact/)26 Nov 2026
 [feetfables.com/en/brand/](https://feetfables.com/en/brand/)[Home](https://feet-fables.company.sovereignweb.site/), [Our story](https://feet-fables.company.sovereignweb.site/story/), [Questions](https://feet-fables.company.sovereignweb.site/questions/)26 Nov 2026
 [feetfables.com/en/categoria-produto/feet-casual/](https://feetfables.com/en/categoria-produto/feet-casual/)[Home](https://feet-fables.company.sovereignweb.site/)26 Nov 2026
 [feetfables.com/en/categoria-produto/feet-casual/kids/](https://feetfables.com/en/categoria-produto/feet-casual/kids/)[Products](https://feet-fables.company.sovereignweb.site/products/)26 Nov 2026
@@ -25,6 +25,7 @@ Pages of feetfables.com cited on this sitePage readCited onRead
 [feetfables.com/en/loja/feet-fables/catarina-sobral-en/dracula-by-bram-stoker/](https://feetfables.com/en/loja/feet-fables/catarina-sobral-en/dracula-by-bram-stoker/)[Questions](https://feet-fables.company.sovereignweb.site/questions/)26 Nov 2026
 [feetfables.com/en/returns-policy/](https://feetfables.com/en/returns-policy/)[Questions](https://feet-fables.company.sovereignweb.site/questions/)26 Nov 2026
 [feetfables.com/en/shop/](https://feetfables.com/en/shop/)[Products](https://feet-fables.company.sovereignweb.site/products/), [Questions](https://feet-fables.company.sovereignweb.site/questions/), [Contact](https://feet-fables.company.sovereignweb.site/contact/)26 Nov 2026
+[feetfables.com/en/wp-json/wp/v2/pages](https://feetfables.com/en/wp-json/wp/v2/pages)[WordPress](https://feet-fables.company.sovereignweb.site/wordpress/)26 Nov 2026
 
 ## What we did not use
 

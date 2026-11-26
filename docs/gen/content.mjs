@@ -155,5 +155,49 @@ ${src('/en/', 'feetfables.com/en/')}
 <p>For questions about this site, not about socks, see <a href="/admin/">how this site was made</a>. It was made by Sovereign Website from Feet Fables’ public pages, to show them what their site could be.</p>`,
 };
 
-export const PAGES = [home, story, products, illustrators, questions, contact];
+
+const SRC_SRC = `<span class="src">Source: the page source and headers of <a href="${FF}/en/">feetfables.com/en/</a>, read ${READ}.</span>`;
+const wordpress = {
+  path: '/wordpress/', nav: 'WordPress', title: 'From WordPress to a Sovereign Website (Feetfables proof of concept)',
+  description: 'feetfables.com runs on WordPress with WooCommerce. Three ways a Sovereign Website could sit alongside it or replace it, and what each keeps.',
+  mark: 'WordPress', h1: 'Keep what works in WordPress, own the rest',
+  lede: 'feetfables.com is a WordPress site with a WooCommerce shop. A Sovereign Website does not have to replace that on day one. Here is what their site runs on today, measured, and three ways to go from there.',
+  body: `<h2>What feetfables.com runs on</h2>
+<p>Read from the public page source and response headers of their home page:</p>
+<ul class="grid">
+<li class="card"><h3>WordPress</h3><p>The content management system: their page source names WordPress 7.0.9.</p></li>
+<li class="card"><h3>WooCommerce</h3><p>The shop, cart and checkout: WooCommerce 11.0.0.</p></li>
+<li class="card"><h3>Elementor</h3><p>The page builder (4.2.2), with the Essential Addons and Happy Addons extensions, on the “minimal-blocks” theme.</p></li>
+<li class="card"><h3>WPML</h3><p>The Portuguese and English versions (WPML 4.5.14).</p></li>
+<li class="card"><h3>Google tools</h3><p>Site Kit by Google and a Google Tag Manager plugin.</p></li>
+<li class="card"><h3>Hosting</h3><p>A LiteSpeed server running PHP 8.3, with the LiteSpeed Cache plugin. Also WPForms Lite for the contact form and a side cart plugin.</p></li>
+</ul>
+${SRC_SRC}
+<p>That is a capable, common setup: a shop, two languages, and pages anyone on the team can edit. It also means a PHP server, a database and around ten plugins to keep updated, and every visit is built by that server or its cache.</p>
+<h2>Measured: one visit to each home page</h2>
+<div class="table-wrap"><table><caption class="ph-note">A fresh load of each home page at 1440 pixels wide, measured by Sovereign Website with a headless browser on ${READ}.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">feetfables.com/en/</th><th scope="col">This proof of concept</th></tr></thead>
+<tbody>
+<tr><th scope="row">Requests</th><td>27</td><td>3</td></tr>
+<tr><th scope="row">Data transferred</th><td>about 9.9 MB (images 5.8 MB, fonts 3.4 MB)</td><td>about 8 KB</td></tr>
+<tr><th scope="row">Other sites contacted</th><td>4: cdn.thememattic.com, www.googletagmanager.com, www.google-analytics.com, pagead2.googlesyndication.com</td><td>none</td></tr>
+</tbody></table></div>
+<p class="note">Not like for like: their page carries real product photographs and this one carries none yet. With photographs added, this site would weigh more. What would not change: no scripts from other sites, no server code, no database and no plugins to patch.</p>
+<h2>Three ways forward</h2>
+<ul class="grid">
+<li class="card"><h3>1. Keep WordPress, publish from it</h3><p>The team keeps editing in WordPress, and WooCommerce keeps the shop. The public pages are published from WordPress as static files into a repository Feet Fables owns. WordPress already offers its content through its public API: their pages are listed at <a href="${FF}/en/wp-json/wp/v2/pages">feetfables.com/en/wp-json/wp/v2/pages</a>.</p><p><strong>Keeps</strong>: the editing the team knows, and the shop. <strong>Adds</strong>: fast, owned, versioned pages.</p></li>
+<li class="card"><h3>2. Static site, WooCommerce for the shop only</h3><p>The story, illustrators, catalogue and questions become a Sovereign Website like this one. “Buy” buttons go to WooCommerce, which then only has to run the cart and checkout.</p><p><strong>Keeps</strong>: the shop and its orders. <strong>Adds</strong>: a much smaller WordPress to look after.</p></li>
+<li class="card"><h3>3. Move fully</h3><p>Everything becomes static files in a repository, edited through GitHub or with an AI assistant, and the shop moves to a checkout service of Feet Fables’ choice. A WordPress export is kept as an archive.</p><p><strong>Keeps</strong>: every word and image, in plain files. <strong>Adds</strong>: no server to run at all.</p></li>
+</ul>
+<h2>What a Sovereign Website adds, whichever way</h2>
+<ul class="plain">
+<li>The files, their history and the address in a repository the owner controls, and can move anywhere.</li>
+<li>Every change signed and checked before it is published: links, accessibility, valid pages, no secrets.</li>
+<li>No cookies or tracking unless the owner decides to add them.</li>
+<li>Written for people and for AI assistants: plain markdown versions of every page and an llms.txt.</li>
+</ul>
+<p class="note">Proposal: nothing here is agreed with Feet Fables or built for them. A next step could be a demonstration of the first way: this site rebuilt automatically from their public WordPress content, with their permission.</p>`,
+};
+
+export const PAGES = [home, story, products, illustrators, questions, wordpress, contact];
 export { READ };

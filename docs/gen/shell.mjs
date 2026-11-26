@@ -90,6 +90,7 @@ export const NAV = [
   ['/products/', 'Products'],
   ['/illustrators/', 'Illustrators'],
   ['/questions/', 'Questions'],
+  ['/wordpress/', 'WordPress'],
   ['/contact/', 'Contact'],
 ];
 

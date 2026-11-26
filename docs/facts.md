@@ -104,3 +104,10 @@ Footer credit: "Design by: MYWEBSITE" (web agency, link mywebsite.pt). Site runs
 - Whether the free-postage threshold (35 euros) applies to English pages is unclear.
 - Terms and privacy sections appeared collapsed; full text not captured.
 - Portuguese pages for products and categories not read in detail (English versions used).
+
+## 13. Technology (read 2026-11-26, from the page source and response headers of https://feetfables.com/en/ and https://feetfables.com/robots.txt)
+- Generator tags: WordPress 7.0.9; WooCommerce 11.0.0; WPML 4.5.14 (languages 1 and 41); Site Kit by Google 1.184.0; Elementor 4.2.2.
+- Plugins referenced in the page: duracelltomi-google-tag-manager, essential-addons-for-elementor-lite, happy-elementor-addons, litespeed-cache, sitepress-multilingual-cms (WPML), woo-fly-cart, woocommerce, wpforms-lite. Theme: minimal-blocks.
+- Headers: server LiteSpeed; x-powered-by PHP/8.3.37; WordPress REST API linked at https://feetfables.com/en/wp-json/ (public pages list at /en/wp-json/wp/v2/pages answers 200).
+- robots.txt contains a Yoast block and WooCommerce and wp-admin rules.
+- Measured by Sovereign Website at 22:39 UTC (headless Chromium, 1440 wide, fresh load, 4 s settle): feetfables.com/en/ made 27 requests, about 9.9 MB (images 5.8 MB, fonts 3.4 MB, scripts 349 KB, styles 264 KB), contacting cdn.thememattic.com, www.googletagmanager.com, www.google-analytics.com and pagead2.googlesyndication.com besides feetfables.com. This proof of concept's home page: 3 requests, about 8 KB, no other host.
