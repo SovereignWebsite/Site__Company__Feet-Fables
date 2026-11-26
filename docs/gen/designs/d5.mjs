@@ -16,7 +16,7 @@ ${c.FAMILY}
 ${c.bannerHtml}
 ${c.picker(5)}
 <header class="d5-top">
-  <a class="name" href="#main"><span class="brand">Feet Fables</span> <span class="poc">proof of concept</span></a>
+  <a class="name" href="#main">${c.mark(32)}<span class="brand">Feet Fables</span> <span class="poc">proof of concept</span></a>
   <nav class="own" aria-label="On this page">${nav}</nav>
 </header>
 <main id="main">

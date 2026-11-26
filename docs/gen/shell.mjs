@@ -7,6 +7,9 @@ export const SITE = 'Feetfables: a proof of concept';
 export const BANNER = 'A proof of concept by Sovereign Website, made from Feetfables’ public website. Not the official Feetfables site: visit <a href="https://feetfables.com/">feetfables.com</a>.';
 export const BANNER_TEXT = 'A proof of concept by Sovereign Website, made from Feetfables’ public website. Not the official Feetfables site: visit feetfables.com.';
 
+import { mark } from './art.mjs';
+export { mark };
+
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const DESIGNS = [
@@ -32,7 +35,8 @@ export function picker(current) {
     const tag = d.n === 1 ? 'Live now' : 'Preview';
     return `<li><a href="/designs/${d.n}/"${cur}><svg viewBox="0 0 120 76" width="120" height="76" aria-hidden="true" focusable="false">${THUMBS[d.n]}</svg><span class="pn"><strong>${d.n} ${d.name}</strong> <span class="pt">${tag}</span></span><span class="pd">${d.desc}</span></a></li>`;
   }).join('');
-  return `<nav class="picker" aria-label="Choose a design"><p class="ph"><strong>Choose a design.</strong> Feet Fables has not picked one; every page uses design 1 until then. <a href="/designs/">About the five</a></p><ul>${items}</ul></nav>`;
+  const now = DESIGNS.find((d) => d.n === current);
+  return `<nav class="picker" aria-label="Choose a design"><details><summary><span class="pk-l">Choose a design</span>${now ? ` <span class="pk-now">${now.n} ${now.name}</span>` : ''}</summary><div class="pk-panel"><p class="ph">Feet Fables has not picked one; every page uses design 1 until then. <a href="/designs/">About the five</a></p><ul>${items}</ul></div></details></nav>`;
 }
 
 export const FAMILY = `<details class="family-credit">
@@ -80,7 +84,9 @@ export function head({ path, title, description, css, md }) {
 <meta name="twitter:description" content="${d}">
 <meta name="twitter:image" content="https://${HOST}/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="${url}">
-${md ? `<link rel="alternate" type="text/markdown" href="${md}">\n` : ''}<link rel="stylesheet" href="${css}">
+${md ? `<link rel="alternate" type="text/markdown" href="${md}">\n` : ''}<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="${css}">
 </head>`;
 }
 
@@ -97,7 +103,7 @@ export const NAV = [
 export function header(path) {
   const links = NAV.map(([h, l]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return `<header class="top">
-  <a class="name" href="/"><span class="brand">Feet Fables</span> <span class="poc">proof of concept</span></a>
+  <a class="name" href="/">${mark(34)}<span class="brand">Feet Fables</span> <span class="poc">proof of concept</span></a>
   <nav class="own" aria-label="This site">${links}</nav>
 </header>`;
 }

@@ -1,0 +1,42 @@
+/* Shared by all five designs (design.c, round 2): the display face, the compact design picker and the mark.
+   Fraunces (SIL Open Font License 1.1, see /assets/fonts/OFL.txt) is served from this site; no font CDN. */
+@font-face{font-family:"Fraunces";src:url("/assets/fonts/fraunces.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/assets/fonts/fraunces-italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+:root{--display:"Fraunces",Georgia,"Times New Roman",serif}
+
+/* The mark: our own, a sock whose cuff opens like a book. Not Feet Fables' logo. */
+.ff-mark{display:inline-block;flex:none;vertical-align:-.25em;margin-right:.45rem;color:var(--accent,#a8431f)}
+.top .name{align-items:center!important}
+.top .brand{font-family:var(--display)!important;font-variation-settings:"opsz" 72,"SOFT" 50}
+
+/* The design picker: one small control, closed by default; the five cards open in a panel. */
+.picker{max-width:var(--frame,64rem);margin:0 auto;padding:.6rem 1rem 0;display:flex;justify-content:flex-end;position:relative;z-index:40}
+.picker details{position:relative}
+.picker summary{cursor:pointer;list-style:none;display:inline-flex;gap:.5rem;align-items:center;min-height:44px;padding:.3rem .9rem;border:1px solid currentColor;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--fg,#1f1a17);background:var(--panel,var(--paper,var(--bg,#fff)))}
+.picker summary::-webkit-details-marker{display:none}
+.picker summary::after{content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.picker details[open] summary::after{transform:rotate(-135deg)}
+.picker .pk-now{font-weight:400;opacity:1;color:var(--muted,#5a4f47)}
+.picker .pk-panel{position:absolute;right:0;top:calc(100% + .4rem);width:min(46rem,calc(100vw - 2rem));padding:.9rem;background:var(--panel,var(--paper,var(--bg,#fff)));color:var(--fg,#1f1a17);border:1px solid var(--line,#ccc);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.picker .ph{margin:0 0 .6rem;font-size:.95rem;max-width:none}
+.picker ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.6rem}
+.picker li{margin:0;max-width:none}
+.picker li a{display:block;height:100%;text-decoration:none;color:var(--fg,#1f1a17);border:1px solid var(--line,#ccc);border-radius:8px;padding:.4rem;background:var(--bg,#fff)}
+.picker li a:hover,.picker li a:focus-visible{border-color:var(--accent,#a8431f);outline:2px solid var(--accent,#a8431f);outline-offset:1px}
+.picker li a[aria-current=page]{border:2px solid var(--accent,#a8431f)}
+.picker svg{width:100%;height:auto;display:block;margin-bottom:.3rem}
+.picker .pn{display:block;font-size:.9rem;line-height:1.3}
+.picker .pt,.picker .pd{display:block;font-size:.875rem;color:var(--muted,#5a4f47);font-weight:400;line-height:1.3}
+.picker .tp-bg{fill:var(--panel,#fff);stroke:var(--line,#ccc)}.picker .tp-fg{fill:var(--line,#ddd)}.picker .tp-ac{fill:var(--accent,#a8431f)}.picker .tp-dk{fill:#1f1a17}.picker .tp-lt{fill:#e7dccb}
+@media print{.picker{display:none}}
+
+/* The drawings: a gentle sway for the socks on the line, only for those who have not asked for less motion. */
+@media (prefers-reduced-motion:no-preference){
+  .hero-art svg g[transform^="translate"]{transform-box:fill-box;transform-origin:50% 0;animation:ff-sway 6s ease-in-out infinite alternate}
+  .hero-art svg g[transform^="translate"]:nth-of-type(2n){animation-duration:7.5s}
+}
+@keyframes ff-sway{from{rotate:-1.5deg}to{rotate:1.5deg}}
+
+/* Tables fit a phone: long words (host names) wrap inside their cell rather than push the table sideways. */
+.table-wrap td,.table-wrap th,pre{overflow-wrap:anywhere}
+pre{white-space:pre-wrap}

@@ -17,7 +17,7 @@ ${c.FAMILY}
 ${c.bannerHtml}
 ${c.picker(3)}
 <header class="g-top">
-  <a class="g-name" href="/designs/3/">Feet Fables <span>Gallery</span></a>
+  <a class="g-name" href="/designs/3/">${c.mark(30)}Feet Fables <span>Gallery</span></a>
   <nav class="g-nav" aria-label="Sections of this page">${nav}</nav>
 </header>
 <main id="main">

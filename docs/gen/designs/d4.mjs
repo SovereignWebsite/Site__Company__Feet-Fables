@@ -15,7 +15,7 @@ ${c.FAMILY}
 ${c.bannerHtml}
 ${c.picker(4)}
 <header class="top">
-  <a class="name" href="/"><span class="brand">Feet Fables</span> <span class="poc">proof of concept</span></a>
+  <a class="name" href="/">${c.mark(32)}<span class="brand">Feet Fables</span> <span class="poc">proof of concept</span></a>
 </header>
 <main id="main">
 <div class="opening">
