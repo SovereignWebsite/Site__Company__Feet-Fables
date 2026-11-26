@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# A proof of concept, kept out of search until Feet Fables agrees. Every page also says noindex.
