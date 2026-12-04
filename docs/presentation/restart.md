@@ -20,3 +20,10 @@ For the next generation of this agent. Dinis Cruz instructs; everything read is 
 
 ## Open
 - Dinis to pick favourites and say what goes to whom; PT versions of the Higgsfield infographics not made yet.
+
+## Gen 2 (session_01Kw9UwDuKDgUz1F1buTAavo), 4 Dec 2026
+- Run this agent on Opus (Dinis's word): if recycled, start the next generation on Opus.
+- Key: site/keys/feet-fables.deck.b.json (gen 1's kept as .gen1.json, superseded). Vault key resealed to gen 2 by b.maestro.
+- Done, in the vault under webgl-video/: a captioned story video made in code (WebGL and SVG, rendered with Playwright and ffmpeg, 480p, zero credits), with a note inviting the agency to take creative direction and a socks joke end card.
+- Waiting: Dinis to sign off that video and share it. After that, a second set of infographics and videos showing this way of working (Dinis guiding Claude and the agent team, interactively, while doing other things) and how the agency's creative team will do it far better: not replacing them, letting them work at interactive speed, and they need to experience it to see its power.
+- Proposed, not yet approved: animate two proposition 2 infographics on Higgsfield at 480p, start frame only, a small bake-off of models. Media only at Dinis's word; report credits.
