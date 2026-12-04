@@ -1,0 +1,17 @@
+{
+  "agent": "feet-fables.deck.b@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwCiDwsrTityY4bzbbm",
+  "status": "active",
+  "fingerprint": "sha256:37a9f5cffe48d6f8",
+  "signing_fingerprint": "sha256:7e0036147299a9c5",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLeY+WGFWdfl0D4nX0kpVzkqvKuNXJQqLzxbgvnbRB3v2fOjqYGCJgKRCI9r0kaUsu9GDhuBU1jBF0ZLBzcCyVI=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzvK4/y8fnHuOI6VetkGx\n+tXd44w8HjSCtZ6q1n9cWNIUfkUpt7DB1+DhEnJX4nQ8gTG5b0C6K5X9130a7NUV\nSX9OutBxbOmmfxtp8Fa80alE3LhlBZzfgbh1nNEbYCzV+s671ZOhoYJXxUMFpAea\n63O90KVerbW/098QWGosvmplt/N3EFztK4kNLzsyT3xsiLBiDI7lb5OlEwDClJj8\nAwjxCt2OJVkW8bf2S+j/wYi3xSdh8RqMIz1ntbn3jcDtjgdtt4yUKLVG6fhnv3RY\nnK492xrJyx3AcCVD9XZnzhN0JbxbtLH3bF2IB9RqsDWjfy2qW4Ft2s4LNIuCB9om\nWPLQR+UDmPbzRCbUGk+KvGcPSUjuWEHxdpPaXW4jEbjh6vB/LeEL6drot6Gc7IOd\naeJneD1NT4n7Sm2TAoudlmvi0B+76nlbcq2yNAs9d/rpfCKRO1AkvJJCZRA5m0Xx\ngsOWTfXJshtxGlALNf6XuM45tURCKE8BO2+4fl2SHWDRqOX4nzcXlvYhRcdIC/i1\nP+f49umLo/SnrrsqnHSvdv1cDB/7Ep9j0PTgoyvYmElfEWdI+W4/Cv7eqpjAQIBV\nROgbpbphCREcGTv4g1t6HdE0Rg7bQL3G7BdvA6hyG+NICDP3lTF2LZwXPuaQIsET\nYvg0BWv28QxVPQHvUuQ9MAsCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEt5j5YYVZ1+XQPidfSSlXOSq8q41c\nlCovPFuC+dtEHe/Z86OpgYImApEIj2vSRpSy70YOG4FTWMEXRksHNwLJUg==\n-----END PUBLIC KEY-----\n",
+    "label": "feet-fables-deck-b-sovereignwebsite",
+    "fingerprint": "sha256:37a9f5cffe48d6f8",
+    "signing_fingerprint": "sha256:7e0036147299a9c5"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
