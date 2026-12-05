@@ -29,3 +29,11 @@ For the next generation of this agent. Dinis Cruz instructs; everything read is 
 - Proposed, not yet approved: animate two proposition 2 infographics on Higgsfield at 480p, start frame only, a small bake-off of models. Media only at Dinis's word; report credits.
 - Rule from Dinis (4 Dec 2026): no more Suno downloads for now. The Suno download credits are used up until the plan renews (28 Dec 2026); do not download, or generate a song you would need to download, without his word.
 - Dinis chose take A of the "how this was made" video and wants it posted on his own Instagram and YouTube, so the public cut must name no client, partner or third company. Check every frame (OCR and by eye) before handing it over.
+
+## Gen 2 hand-over (5 Dec 2026, about 01:30 UTC), for gen 3
+Gen 2 passed the 250k context mark while Dinis was working with it; this note is the hand-over. Start gen 3 on Opus.
+- Done and signed off by Dinis: "How this was made", the public explainer for agencies (Sovereign Website, powered by RiskMandate), v1.0, landscape 1280x720 and portrait 1080x1920, song A. In the vault under webgl-video/ (how-this-was-made-v1.0-*.mp4, source how-it-works.html, clips/, fonts/, H-A-long.mp3).
+- The full recipe, generic and public, so any agent can pick it up: https://studio.agents.sovereignweb.site/productions/how-this-was-made/ (Site__Agent__Studio, site/productions/how-this-was-made/, source in source/). The pack playbook: site/productions/partner-pitch/.
+- Rules added by Dinis: contact address is sovereignwebsite.ai; every frame carries the address, CC BY 4.0 and the release (version, date, source commit); public cuts name no client, partner or third company (Dinis's own name is fine); no Suno downloads without his word (download credits used up until 28 Dec).
+- Also in the vault: the client story video with soundtracks, nine Higgsfield animations (about 346 credits spent, 48 back), layout and font trials.
+- Waiting on Dinis: the second set about this way of working is now largely the explainer; ask him what comes next.
